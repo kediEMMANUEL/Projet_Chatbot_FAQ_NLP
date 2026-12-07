@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Database/">
+    <File Path="01_Schema.sql" />
+    <File Path="02_Donnees.sql" />
+  </Folder>
+  <Project Path="SmartFAQ.BLL/SmartFAQ.BLL.csproj" />
+  <Project Path="SmartFAQ.DAL/SmartFAQ.DAL.csproj" />
+  <Project Path="SmartFAQ.Models/SmartFAQ.Models.csproj" />
+  <Project Path="SmartFAQ.Services/SmartFAQ.Services.csproj" />
+  <Project Path="SmartFAQ.Test/SmartFAQ.Test.csproj" />
+  <Project Path="SmartFAQ.UI/SmartFAQ.UI.csproj" />
+</Solution>
