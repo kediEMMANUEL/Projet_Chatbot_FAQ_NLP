@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SmartFAQ.Models.Models;
+using System.ComponentModel.DataAnnotations;
+
 
 namespace SmartFAQ.Models
 {
     public class EntreeFaq
     {
+        [Key]
         public int IdFaq { get; set; }
 
         public string Question { get; set; } = string.Empty;
@@ -19,6 +18,8 @@ namespace SmartFAQ.Models
         public string Categorie { get; set; } = string.Empty;
 
         public bool Actif { get; set; }
+
+        public ICollection<ConversationLog> Conversations { get; set; } = new List<ConversationLog>();
 
         public EntreeFaq()
         {

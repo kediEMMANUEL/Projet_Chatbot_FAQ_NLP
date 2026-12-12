@@ -11,7 +11,7 @@ public class ChatbotService
     private readonly INlpClient _nlpClient;
     private readonly FaqMatcher _matcher;
 
-    private readonly double _seuil;
+    private readonly double _seuil = 0.15;
 
     private const string MessageParDefaut =
         "Je n'ai pas la réponse. Écrivez-nous à info@exemple.com.";
@@ -20,7 +20,7 @@ public class ChatbotService
         FaqDAL faqDal,
         ConversationDAL conversationDal,
         INlpClient nlpClient,
-        double seuil = 0.35)
+        double seuil = 0.15)
     {
         _faqDal = faqDal;
         _conversationDal = conversationDal;

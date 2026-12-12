@@ -47,23 +47,51 @@ public class FaqMatcher
         }
 
         return sb
-            .ToString()
-            .Split(
-                ' ',
-                StringSplitOptions.RemoveEmptyEntries)
-            .Where(m =>
-                m.Length > 1 &&
-                !MotsVides.Contains(m))
-            .ToHashSet();
+              .ToString()
+              .Split(
+                  ' ',
+                  StringSplitOptions.RemoveEmptyEntries)
+              .Select(NormaliserMot)
+              .Where(m =>
+                   m.Length > 1 &&
+                   !MotsVides.Contains(m))
+              .Select(m =>
+              {
+                  if (m.EndsWith("s"))
+                  {
+                     return m[..^1];
+                  }
+
+                  return m;
+              })
+              .ToHashSet();
+    }
+
+    private static string NormaliserMot(
+    string mot)
+    {
+        mot = mot.Trim();
+
+        if (mot.EndsWith("s"))
+        {
+            mot = mot[..^1];
+        }
+
+        return mot;
     }
 
     public static double Similarite(
         string phrase1,
         string phrase2)
     {
-        var mots1 = ExtraireMots(phrase1);
+        var mots1 = ExtraireMots("A quelle heure ouvrez-vous ?");
 
-        var mots2 = ExtraireMots(phrase2);
+        var mots2 = ExtraireMots("Quelles sont vos heures d'ouverture ?");
+        Console.WriteLine(
+    string.Join(", ", mots1));
+
+        Console.WriteLine(
+            string.Join(", ", mots2));
 
         if (mots1.Count == 0 ||
             mots2.Count == 0)

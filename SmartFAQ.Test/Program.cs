@@ -1,36 +1,38 @@
-﻿using SmartFAQ.BLL;
-using SmartFAQ.Models;
+﻿using SmartFAQ.BLL.Services;
+using SmartFAQ.DAL;
+using SmartFAQ.Services;
 
-FaqMatcher matcher = new();
+Console.WriteLine("=== TEST EF CORE ===");
 
-double score =
-    FaqMatcher.Similarite(
-        "A quelle heure ouvrez-vous ?",
-        "Quelles sont vos heures d'ouverture ?");
+using SmartFAQContext contexte =
+    new SmartFAQContextFactory()
+        .CreateDbContext(args);
 
-Console.WriteLine($"Score = {score}");
+FaqDAL faqDal =
+    new FaqDAL(contexte);
 
-List<EntreeFaq> faqs = new()
-{
-    new EntreeFaq
-    {
-        IdFaq = 1,
-        Question = "Quelles sont vos heures d'ouverture ?",
-        MotsCles = "horaire ouvert fermé",
-        Reponse = "Nous sommes ouverts de 9h à 17h.",
-        Actif = true
-    }
-};
+ConversationDAL conversationDal =
+    new ConversationDAL(contexte);
 
-var resultat =
-    matcher.MeilleureReponse(
-        "A quelle heure ouvrez-vous ?",
-        faqs);
+NlpClientSimule nlp =
+    new();
+
+ChatbotService chatbot =
+    new(
+        faqDal,
+        conversationDal,
+        nlp,
+        0.15);
+
+var reponse =
+    await chatbot.RepondreAsync(
+        Guid.NewGuid(),
+        "A quelle heure ouvrez-vous ?");
 
 Console.WriteLine(
-    $"Score : {resultat.score}");
+    reponse.Reponse);
 
 Console.WriteLine(
-    $"Question : {resultat.entree?.Question}");
+    reponse.Source);
 
 Console.ReadKey();

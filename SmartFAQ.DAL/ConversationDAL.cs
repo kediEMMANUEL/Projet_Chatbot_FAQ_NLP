@@ -1,68 +1,39 @@
-﻿using Microsoft.Data.SqlClient;
+﻿
 using SmartFAQ.Models;
+using SmartFAQ.Models.Models;
 
 namespace SmartFAQ.DAL
 {
     public class ConversationDAL
     {
-        public void Enregistrer(
-        Guid sessionId,
-        string question,
-        ReponseChat reponse)
+        private readonly SmartFAQContext _context;
+
+        public ConversationDAL(
+            SmartFAQContext context)
         {
-            using SqlConnection connexion =
-                Connexion.ObtenirConnexion();
+            _context = context;
+        }
 
-            connexion.Open();
+        public void Enregistrer(
+            Guid sessionId,
+            string question,
+            ReponseChat reponse)
+        {
+            ConversationLog log =
+                new()
+                {
+                    SessionId = sessionId,
+                    DateHeure = DateTime.Now,
+                    QuestionUtilisateur = question,
+                    IdFaq = reponse.IdFaq,
+                    Score = reponse.Score,
+                    Source = reponse.Source.ToString(),
+                    Reponse = reponse.Reponse
+                };
 
-            string sql =
-            @"INSERT INTO ConversationLogs
-          (
-              SessionId,
-              QuestionUtilisateur,
-              IdFaq,
-              Score,
-              Source,
-              Reponse
-          )
-          VALUES
-          (
-              @SessionId,
-              @QuestionUtilisateur,
-              @IdFaq,
-              @Score,
-              @Source,
-              @Reponse
-          )";
+            _context.ConversationLogs.Add(log);
 
-            using SqlCommand commande =
-                new SqlCommand(sql, connexion);
-
-            commande.Parameters.AddWithValue(
-                "@SessionId",
-                sessionId);
-
-            commande.Parameters.AddWithValue(
-                "@QuestionUtilisateur",
-                question);
-
-            commande.Parameters.AddWithValue(
-                "@IdFaq",
-                (object?)reponse.IdFaq ?? DBNull.Value);
-
-            commande.Parameters.AddWithValue(
-                "@Score",
-                reponse.Score);
-
-            commande.Parameters.AddWithValue(
-                "@Source",
-                reponse.Source.ToString());
-
-            commande.Parameters.AddWithValue(
-                "@Reponse",
-                reponse.Reponse);
-
-            commande.ExecuteNonQuery();
+            _context.SaveChanges();
         }
     }
 }
