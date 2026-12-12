@@ -4,16 +4,20 @@ using SmartFAQ.Models.Models;
 using SmartFAQ.Services;
 
 Console.WriteLine("=== TEST EF CORE ===");
+Console.WriteLine();
 
 using SmartFAQContext contexte =
     new SmartFAQContextFactory()
         .CreateDbContext(args);
 
 FaqDAL faqDal =
-    new FaqDAL(contexte);
+    new(contexte);
 
 ConversationDAL conversationDal =
-    new ConversationDAL(contexte);
+    new(contexte);
+
+AdminDAL adminDal =
+    new(contexte);
 
 NlpClientSimule nlp =
     new();
@@ -25,34 +29,74 @@ ChatbotService chatbot =
         nlp,
         0.15);
 
+AdminService adminService =
+    new(adminDal);
+
+//
+// TEST CHATBOT
+//
+
+Console.WriteLine("=== TEST CHATBOT ===");
+
 var reponse =
     await chatbot.RepondreAsync(
         Guid.NewGuid(),
         "A quelle heure ouvrez-vous ?");
 
 Console.WriteLine(
-    reponse.Reponse);
+    $"Réponse : {reponse.Reponse}");
 
 Console.WriteLine(
-    reponse.Source);
+    $"Source : {reponse.Source}");
 
-AdminDAL adminDal =
-    new AdminDAL(contexte);
+Console.WriteLine();
 
-if (!contexte.Admins.Any())
+//
+// TEST ADMINISTRATEUR
+//
+
+Console.WriteLine(
+    "=== TEST ADMIN SERVICE ===");
+
+if (adminDal.ObtenirParNomUtilisateur(
+        "superadmin") == null)
 {
-    Admin admin = new()
-    {
-        NomUtilisateur = "admin",
-        MotDePasseHash = new byte[] { 1, 2, 3 },
-        Sel = new byte[] { 4, 5, 6 }
-    };
-
-    adminDal.Ajouter(admin);
+    adminService.CreerAdministrateur(
+        "superadmin",
+        "Admin123!");
 
     Console.WriteLine(
-        "Administrateur ajouté.");
+        "Administrateur créé.");
 }
+
+Admin? adminValide =
+    adminService.Authentifier(
+        "superadmin",
+        "Admin123!");
+
+Console.WriteLine(
+    adminValide != null
+        ? "Connexion réussie"
+        : "Connexion refusée");
+
+Admin? adminInvalide =
+    adminService.Authentifier(
+        "superadmin",
+        "MauvaisMotDePasse");
+
+Console.WriteLine(
+    adminInvalide != null
+        ? "Connexion réussie"
+        : "Connexion refusée");
+
+Console.WriteLine();
+
+//
+// TEST ADMIN DAL
+//
+
+Console.WriteLine(
+    "=== TEST LISTE ADMINS ===");
 
 var admins =
     adminDal.ObtenirTous();
@@ -60,11 +104,20 @@ var admins =
 Console.WriteLine(
     $"Nombre admins : {admins.Count}");
 
-foreach (var admin in admins)
+foreach (Admin admin in admins)
 {
     Console.WriteLine(
         admin.NomUtilisateur);
 }
+
+Console.WriteLine();
+
+//
+// TEST PBKDF2
+//
+
+Console.WriteLine(
+    "=== TEST MOT DE PASSE ===");
 
 var resultatHash =
     MotDePasse.Hacher(
@@ -74,7 +127,7 @@ Console.WriteLine(
     $"Hash : {Convert.ToBase64String(resultatHash.hash)}");
 
 Console.WriteLine(
-    $"Sel : {Convert.ToBase64String(resultatHash.sel)}");
+    $"Sel  : {Convert.ToBase64String(resultatHash.sel)}");
 
 bool valide =
     MotDePasse.Verifier(
@@ -83,7 +136,7 @@ bool valide =
         resultatHash.sel);
 
 Console.WriteLine(
-    $"Mot de passe valide : {valide}");
+    $"Mot de passe valide   : {valide}");
 
 bool invalide =
     MotDePasse.Verifier(
@@ -93,5 +146,8 @@ bool invalide =
 
 Console.WriteLine(
     $"Mot de passe invalide : {invalide}");
+
+Console.WriteLine();
+Console.WriteLine("=== FIN DES TESTS ===");
 
 Console.ReadKey();
