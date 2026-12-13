@@ -7,11 +7,14 @@ namespace SmartFAQ.BLL.Services;
 public class ChatbotService
 {
     private readonly FaqDAL _faqDal;
+
     private readonly ConversationDAL _conversationDal;
+
     private readonly INlpClient _nlpClient;
+
     private readonly FaqMatcher _matcher;
 
-    private readonly double _seuil = 0.15;
+    private readonly double _seuil;
 
     private const string MessageParDefaut =
         "Je n'ai pas la réponse. Écrivez-nous à info@exemple.com.";
@@ -25,19 +28,27 @@ public class ChatbotService
         _faqDal = faqDal;
         _conversationDal = conversationDal;
         _nlpClient = nlpClient;
+
         _matcher = new FaqMatcher();
+
         _seuil = seuil;
     }
 
+    public double ObtenirSeuil()
+    {
+        return _seuil;
+    }
+
     /// <summary>
-    /// Répond à une question utilisateur.
+    /// Recherche une réponse dans la FAQ,
+    /// sinon tente le NLP,
+    /// sinon retourne une réponse par défaut.
     /// </summary>
     public async Task<ReponseChat> RepondreAsync(
         Guid sessionId,
         string question,
         CancellationToken ct = default)
     {
-        // R1 : Validation minimale
         if (string.IsNullOrWhiteSpace(question) ||
             question.Trim().Length < 3)
         {
@@ -47,10 +58,9 @@ public class ChatbotService
                 0);
         }
 
-        // Chargement des FAQ actives
-        var faqActives = _faqDal.ObtenirActives();
+        var faqActives =
+            _faqDal.ObtenirActives();
 
-        // Recherche de la meilleure FAQ
         var (entree, score) =
             _matcher.MeilleureReponse(
                 question,
@@ -58,7 +68,6 @@ public class ChatbotService
 
         ReponseChat reponse;
 
-        // Réponse FAQ
         if (entree is not null &&
             score >= _seuil)
         {
@@ -84,7 +93,8 @@ public class ChatbotService
                         question,
                         delai.Token);
 
-                if (!string.IsNullOrWhiteSpace(reponseNlp))
+                if (!string.IsNullOrWhiteSpace(
+                    reponseNlp))
                 {
                     reponse = new ReponseChat(
                         reponseNlp,
@@ -99,7 +109,7 @@ public class ChatbotService
                         score);
                 }
             }
-            catch (Exception)
+            catch
             {
                 reponse = new ReponseChat(
                     MessageParDefaut,
@@ -108,7 +118,6 @@ public class ChatbotService
             }
         }
 
-        // Journalisation
         try
         {
             _conversationDal.Enregistrer(
@@ -118,7 +127,8 @@ public class ChatbotService
         }
         catch
         {
-            // Le chatbot continue même si la journalisation échoue
+            // Le chatbot continue même si la
+            // journalisation échoue.
         }
 
         return reponse;

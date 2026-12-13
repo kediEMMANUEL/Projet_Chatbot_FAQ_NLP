@@ -8,12 +8,12 @@ namespace SmartFAQ.Services
         string question,
         CancellationToken ct = default)
         {
-            await Task.Delay(
-                500,
-                ct);
+            await Task.Delay(500, ct);
 
-            question =
-                question.ToLowerInvariant();
+
+
+            question = question.ToLowerInvariant();
+
 
             if (question.Contains("bitcoin"))
             {
