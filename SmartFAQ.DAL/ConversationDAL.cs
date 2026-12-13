@@ -35,5 +35,29 @@ namespace SmartFAQ.DAL
 
             _context.SaveChanges();
         }
+
+        public List<ConversationLog> ObtenirToutes()
+        {
+            return _context.ConversationLogs
+                .OrderByDescending(c => c.DateHeure)
+                .ToList();
+        }
+
+        public int CompterConversations()
+        {
+            return _context.ConversationLogs.Count();
+        }
+
+        public int CompterFaq()
+        {
+            return _context.ConversationLogs
+                .Count(c => c.Source == "FAQ");
+        }
+
+        public int CompterNlp()
+        {
+            return _context.ConversationLogs
+                .Count(c => c.Source == "NLP");
+        }
     }
 }
