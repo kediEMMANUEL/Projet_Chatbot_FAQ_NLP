@@ -1,0 +1,138 @@
+﻿@model List<SmartFAQ.Models.EntreeFaq>
+
+@{
+    ViewData["Title"] = "Administration";
+}
+
+<div class="container">
+
+    <h1 class="mt-3">
+        Administration SmartFAQ
+    </h1>
+
+    <hr />
+
+    <div class="mb-3">
+
+        <a asp-action="Dashboard"
+           class="btn btn-primary">
+            Tableau de bord
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            FAQ
+        </a>
+
+        <a asp-action="Conversations"
+           class="btn btn-info">
+            Conversations
+        </a>
+
+        <a asp-action="ExporterConversations"
+           class="btn btn-success">
+            Exporter les conversations
+        </a>
+
+        <a asp-action="Create"
+           class="btn btn-success">
+            Ajouter une FAQ
+        </a>
+        <a asp-controller="Account"
+           asp-action="Logout"
+           class="btn btn-danger">
+
+            Déconnexion
+
+        </a>
+
+        <a asp-action="Utilisateurs"
+           class="btn btn-dark">
+
+            Administrateurs
+
+        </a>
+
+      
+
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Question</th>
+                <th>Catégorie</th>
+                <th>Actif</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var faq in Model)
+            {
+                <tr>
+
+                    <td>@faq.IdFaq</td>
+
+                    <td>@faq.Question</td>
+
+                    <td>@faq.Categorie</td>
+
+                    <td>
+
+                        @if (faq.Actif)
+                        {
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@faq.IdFaq"
+                           class="btn btn-warning btn-sm">
+
+                            Modifier
+
+                        </a>
+
+                        <a asp-action="Desactiver"
+                           asp-route-id="@faq.IdFaq"
+                           class="btn btn-danger btn-sm">
+
+                            Désactiver
+
+                        </a>
+                        <a asp-action="Supprimer"
+                           asp-route-id="@faq.IdFaq"
+                           class="btn btn-dark btn-sm"
+                           onclick="return confirm('Supprimer cette FAQ ?');">
+
+                            Supprimer
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

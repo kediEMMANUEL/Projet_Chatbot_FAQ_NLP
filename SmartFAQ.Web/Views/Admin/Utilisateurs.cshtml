@@ -1,0 +1,38 @@
+﻿@model List<SmartFAQ.Models.Models.Admin>
+
+<h2>Administrateurs</h2>
+
+<table class="table table-striped">
+
+	<thead>
+
+		<tr>
+			<th>ID</th>
+			<th>Nom utilisateur</th>
+		</tr>
+
+	</thead>
+
+	<tbody>
+
+		@foreach (var admin in Model)
+		{
+			<tr>
+
+				<td>@admin.IdAdmin</td>
+
+				<td>@admin.NomUtilisateur</td>
+
+			</tr>
+		}
+
+	</tbody>
+
+</table>
+
+<a asp-action="CreerAdmin"
+   class="btn btn-success">
+
+	Ajouter administrateur
+
+</a>

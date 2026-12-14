@@ -1,0 +1,47 @@
+﻿@model SmartFAQ.Web.Models.LoginViewModel
+
+<h2>Connexion administrateur</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+
+        <label>
+            Nom d'utilisateur
+        </label>
+
+        <input asp-for="NomUtilisateur"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>
+            Mot de passe
+        </label>
+
+        <input asp-for="MotPasse"
+               type="password"
+               class="form-control" />
+
+    </div>
+
+    <button class="btn btn-primary"
+            type="submit">
+
+        Connexion
+
+    </button>
+
+</form>
+
+@if (!string.IsNullOrWhiteSpace(
+    Model.MessageErreur))
+{
+    <div class="alert alert-danger mt-3">
+
+        @Model.MessageErreur
+
+    </div>
+}

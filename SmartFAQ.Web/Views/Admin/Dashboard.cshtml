@@ -1,0 +1,74 @@
+﻿@model SmartFAQ.Web.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Tableau de bord";
+}
+
+
+<h1>Tableau de bord SmartFAQ</h1>
+
+<hr />
+
+<a asp-action="ExporterConversations"
+   class="btn btn-success">
+
+    Télécharger CSV
+
+</a>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white mb-3">
+            <div class="card-body">
+                <h5>FAQ</h5>
+                <h2>@Model.NombreFaqs</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white mb-3">
+            <div class="card-body">
+                <h5>FAQ actives</h5>
+                <h2>@Model.NombreFaqsActives</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-info text-white mb-3">
+            <div class="card-body">
+                <h5>Conversations</h5>
+                <h2>@Model.NombreConversations</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark mb-3">
+            <div class="card-body">
+                <h5>Réponses FAQ</h5>
+                <h2>@Model.NombreReponsesFaq</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card bg-secondary text-white">
+            <div class="card-body">
+                <h5>Réponses NLP</h5>
+                <h2>@Model.NombreReponsesNlp</h2>
+            </div>
+        </div>
+
+    </div>
+
+</div>

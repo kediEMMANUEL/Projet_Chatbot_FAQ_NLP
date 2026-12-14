@@ -1,0 +1,88 @@
+﻿@model SmartFAQ.Models.EntreeFaq
+
+@{
+    ViewData["Title"] = "Ajouter une FAQ";
+}
+
+<div class="container">
+
+    <h2>Modifier une FAQ</h2>
+
+    <hr />
+
+    <form asp-action="Create" method="post">
+
+        <div class="mb-3">
+
+            <label asp-for="Question"
+                   class="form-label">
+            </label>
+
+            <input asp-for="Question"
+                   class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="Reponse"
+                   class="form-label">
+            </label>
+
+            <textarea asp-for="Reponse"
+                      class="form-control"
+                      rows="5">
+            </textarea>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="MotsCles"
+                   class="form-label">
+            </label>
+
+            <input asp-for="MotsCles"
+                   class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="Categorie"
+                   class="form-label">
+            </label>
+
+            <input asp-for="Categorie"
+                   class="form-control" />
+
+        </div>
+
+        <div class="form-check mb-3">
+
+            <input asp-for="Actif"
+                   class="form-check-input" />
+
+            <label asp-for="Actif"
+                   class="form-check-label">
+            </label>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">
+
+            Enregistrer
+
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+
+            Retour
+
+        </a>
+
+    </form>
+
+</div>

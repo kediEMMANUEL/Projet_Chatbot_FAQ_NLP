@@ -9,4 +9,5 @@
   <Project Path="SmartFAQ.Services/SmartFAQ.Services.csproj" />
   <Project Path="SmartFAQ.Test/SmartFAQ.Test.csproj" />
   <Project Path="SmartFAQ.UI/SmartFAQ.UI.csproj" />
+  <Project Path="SmartFAQ.Web/SmartFAQ.Web.csproj" Id="09503a76-03b2-47c5-b7d5-2845867b7afd" />
 </Solution>
