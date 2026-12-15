@@ -44,9 +44,9 @@ public class ChatController : Controller
                 0.15);
 
         var reponse =
-            await chatbot.RepondreAsync(
-                Guid.NewGuid(),
-                model.Question);
+            await chatbot.RepondreAsync(Guid.NewGuid(), model.Question);
+
+
 
         model.Reponse = reponse.Reponse;
 

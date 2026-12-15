@@ -1,11 +1,65 @@
 ﻿@model SmartFAQ.Web.Models.ChatViewModel
 
 @{
-    ViewData["Title"] = "Administration";
+    ViewData["Title"] = "SmartFAQ";
 }
 
-<h1>Administration SmartFAQ</h1>
+<h1>SmartFAQ</h1>
 
-<p>
-    Connexion administrateur réussie.
-</p>
+<form method="post">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Votre question
+        </label>
+
+        <input asp-for="Question"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Envoyer
+
+    </button>
+
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.Reponse))
+{
+    <hr />
+
+    <h4>Réponse</h4>
+
+    <div class="alert alert-success">
+
+        @Model.Reponse
+
+    </div>
+
+    <p>
+
+        <strong>Source :</strong>
+
+        @Model.Source
+
+    </p>
+}
+@if (Model.Historique.Any())
+{
+    <hr />
+
+    <h3>Historique</h3>
+
+    <div class="border p-3">
+
+        @foreach (var ligne in Model.Historique)
+        {
+            <div>@ligne</div>
+        }
+
+    </div>
+}
